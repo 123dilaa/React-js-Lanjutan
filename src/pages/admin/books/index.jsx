@@ -20,6 +20,15 @@ export default function AdminBooks() {
     setOpenDropdownId(openDropdownId === id ? null : id);
   };
 
+  const handleDelete = async (id) => {
+    if (!confirm("Yakin mau hapus?")) return;
+
+    await deleteBook(id);
+
+    // refresh data
+    setBooks(books.filter((b) => b.id !== id));
+};
+
   return (
     <section className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
       <div className="bg-white dark:bg-gray-800 shadow-md sm:rounded-lg overflow-hidden">
@@ -93,11 +102,12 @@ export default function AdminBooks() {
                             Edit
                           </Link>
 
-                          <button
+                        <button
+                            onClick={() => handleDelete(book.id)}
                             className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                          >
+                        >
                             Delete
-                          </button>
+                        </button>
                         </div>
                       )}
                     </td>

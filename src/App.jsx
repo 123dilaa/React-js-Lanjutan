@@ -11,6 +11,10 @@ import AdminGenres from "./pages/admin/genres";
 import GenreCreate from "./pages/admin/genres/create";
 import AdminAuthors from "./pages/admin/authors";
 import AuthorCreate from "./pages/admin/authors/create";
+import BookEdit from "./pages/admin/books/edit";
+import GenreEdit from "./pages/admin/genres/edit";
+import AuthorEdit from "./pages/admin/authors/edit";
+
 
 function App() {
     return (
@@ -43,6 +47,10 @@ function App() {
 
             <Route path="authors" element={<AdminAuthors />} />
             <Route path="authors/create" element={<AuthorCreate />} />
+
+            <Route path="/admin/books/edit/:id" element={<BookEdit />} />
+            <Route path="/admin/genres/edit/:id" element={<GenreEdit />} />
+            <Route path="/admin/authors/edit/:id" element={<AuthorEdit />} />
 
         </Route>
 

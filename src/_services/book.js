@@ -15,3 +15,13 @@ export const createBooks = async (data) => {
         
     }
 }
+
+export const updateBook = async (id, payload) => {
+    const { data } = await API.put(`/books/${id}`, payload);
+    return data;
+};
+
+export const deleteBook = async (id) => {
+    const { data } = await API.delete(`/books/${id}`);
+    return data;
+};

@@ -10,3 +10,13 @@ export const createAuthor = async (payload) => {
     return data;
 };
 
+export const updateAuthor = async (id, payload) => {
+    const { data } = await API.put(`/authors/${id}`, payload);
+    return data;
+};
+
+export const deleteAuthor = async (id) => {
+    const { data } = await API.delete(`/authors/${id}`);
+    return data;
+};
+
