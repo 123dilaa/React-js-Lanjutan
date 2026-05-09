@@ -48,15 +48,27 @@ function App() {
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 
+        
+        <Route
+            path="admin"
+            element={
+                <ProtectedRoute role="admin">
+                <AdminLayout />
+                </ProtectedRoute>
+            }
+            >
+            
+            <Route
+            path="customer"
+            element={
+                <ProtectedRoute role="customer">
+                <CustomerLayout />
+                </ProtectedRoute>
+            }
+            >
+
+        </Route>
         {/* ADMIN */}
-                <Route
-        path="admin"
-        element={
-            <ProtectedRoute>
-            <AdminLayout />
-            </ProtectedRoute>
-        }
-        >
 
           <Route index element={<Dashboard />} />
 

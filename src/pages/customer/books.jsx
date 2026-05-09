@@ -16,7 +16,9 @@ export default function CustomerBooks() {
         "http://127.0.0.1:8000/api/books"
       );
 
-      setBooks(response.data.data);
+      console.log("BOOKS:", response.data);
+
+      setBooks(response.data);
 
     } catch (error) {
 
@@ -90,7 +92,7 @@ export default function CustomerBooks() {
   };
 
   return (
-    <div>
+    <div className="p-6">
 
       <h1 className="text-3xl font-bold mb-6">
         Books
@@ -116,50 +118,71 @@ export default function CustomerBooks() {
 
           <tbody>
 
-            {books.map((book, index) => (
+            {books.length > 0 ? (
 
-              <tr
-                key={book.id}
-                className="border-b hover:bg-gray-50"
-              >
+              books.map((book, index) => (
 
-                <td className="p-4">
-                  {index + 1}
-                </td>
+                <tr
+                  key={book.id}
+                  className="border-b hover:bg-gray-50"
+                >
 
-                <td className="p-4">
+                  <td className="p-4">
+                    {index + 1}
+                  </td>
 
-                  <img
-                    src={`http://127.0.0.1:8000/storage/books/${book.cover_photo}`}
-                    alt={book.title}
-                    className="w-16 h-20 object-cover rounded"
-                  />
+                  <td className="p-4">
 
-                </td>
+                    <img
+                      src={
+                        book.cover_photo
+                          ? `http://127.0.0.1:8000/storage/books/${book.cover_photo}`
+                          : "https://via.placeholder.com/100"
+                      }
+                      alt={book.title}
+                      className="w-16 h-20 object-cover rounded"
+                    />
 
-                <td className="p-4 font-semibold">
-                  {book.title}
-                </td>
+                  </td>
 
-                <td className="p-4">
-                  {findAuthor(book.author_id)}
-                </td>
+                  <td className="p-4 font-semibold">
+                    {book.title}
+                  </td>
 
-                <td className="p-4">
-                  {findGenre(book.genre_id)}
-                </td>
+                  <td className="p-4">
+                    {findAuthor(book.author_id)}
+                  </td>
 
-                <td className="p-4">
-                  Rp {book.price}
-                </td>
+                  <td className="p-4">
+                    {findGenre(book.genre_id)}
+                  </td>
 
-                <td className="p-4">
-                  {book.stock}
+                  <td className="p-4">
+                    Rp {book.price}
+                  </td>
+
+                  <td className="p-4">
+                    {book.stock}
+                  </td>
+
+                </tr>
+
+              ))
+
+            ) : (
+
+              <tr>
+
+                <td
+                  colSpan="7"
+                  className="text-center p-6"
+                >
+                  Data kosong
                 </td>
 
               </tr>
 
-            ))}
+            )}
 
           </tbody>
 
